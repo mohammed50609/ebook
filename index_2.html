@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>وقّف السكرول — استرجع وقتك وتركيزك</title>
+  <meta name="description" content="كتاب إلكتروني عملي يساعدك تسترجع وقتك وتركيزك من إدمان الجوال — بدون ما تحذف تطبيقاتك.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #080808;
+      --bg-alt: #0f0f0f;
+      --bg-card: #111111;
+      --neon: #39FF14;
+      --neon-dim: rgba(57,255,20,0.12);
+      --neon-glow: rgba(57,255,20,0.35);
+      --danger: #ff3b3b;
+      --danger-dim: rgba(255,59,59,0.1);
+      --text: #f0f0f0;
+      --muted: #888;
+      --border: #1e1e1e;
+      --border-neon: rgba(57,255,20,0.25);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    .neon { color: var(--neon); }
+    .danger { color: var(--danger); }
+
+    /* ===== شريط الإعلان العلوي ===== */
+    .top-bar {
+      background: var(--neon);
+      color: #000;
+      text-align: center;
+      padding: 10px 20px;
+      font-weight: 900;
+      font-size: .9rem;
+      letter-spacing: .02em;
+    }
+
+    /* ===== الهيدر ===== */
+    .header {
+      padding: 18px 28px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      background: rgba(8,8,8,0.95);
+      backdrop-filter: blur(12px);
+      z-index: 100;
+    }
+    .logo { font-weight: 900; display: flex; align-items: center; gap: 10px; font-size: 1rem; }
+    .logo-mark {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 36px; height: 36px; border-radius: 50%;
+      border: 2px solid var(--neon); color: var(--neon);
+      font-weight: 900; font-size: 1.1rem;
+      box-shadow: 0 0 14px var(--neon-glow);
+    }
+    .header-cta {
+      background: var(--neon); color: #000;
+      font-weight: 900; font-size: .88rem;
+      padding: 9px 22px; border-radius: 50px;
+      text-decoration: none;
+      box-shadow: 0 0 16px var(--neon-glow);
+      transition: transform .15s, box-shadow .15s;
+      white-space: nowrap;
+    }
+    .header-cta:hover { transform: scale(1.04); box-shadow: 0 0 28px var(--neon-glow); }
+
+    /* ===== الهيرو ===== */
+    .hero {
+      text-align: center;
+      padding: 90px 20px 70px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -100px; left: 50%;
+      transform: translateX(-50%);
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(57,255,20,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      background: var(--neon-dim);
+      border: 1px solid var(--border-neon);
+      color: var(--neon);
+      font-size: .82rem;
+      font-weight: 700;
+      padding: 5px 16px;
+      border-radius: 50px;
+      margin-bottom: 24px;
+      letter-spacing: .04em;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 7vw, 3.6rem);
+      font-weight: 900;
+      line-height: 1.4;
+      max-width: 760px;
+      margin: 0 auto 10px;
+    }
+    .hero-sub-shock {
+      font-size: clamp(1rem, 3vw, 1.3rem);
+      color: var(--danger);
+      font-weight: 700;
+      margin: 6px 0 20px;
+    }
+    .hero p.sub {
+      color: var(--muted);
+      margin: 0 auto 32px;
+      max-width: 540px;
+      font-size: 1.05rem;
+    }
+    .cta-wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .cta {
+      display: inline-block;
+      background: var(--neon); color: #000;
+      font-weight: 900; font-size: 1.15rem;
+      padding: 16px 44px; border-radius: 50px;
+      text-decoration: none;
+      box-shadow: 0 0 28px var(--neon-glow);
+      transition: transform .15s, box-shadow .15s;
+    }
+    .cta:hover { transform: scale(1.05); box-shadow: 0 0 42px rgba(57,255,20,0.6); }
+    .cta.big { font-size: 1.25rem; padding: 18px 52px; }
+    .trust {
+      color: var(--muted);
+      font-size: .82rem;
+    }
+    .trust span { margin: 0 6px; opacity: .5; }
+
+    /* ===== عداد الوقت الضائع ===== */
+    .timer-section {
+      background: var(--danger-dim);
+      border-top: 1px solid rgba(255,59,59,0.2);
+      border-bottom: 1px solid rgba(255,59,59,0.2);
+      padding: 40px 20px;
+      text-align: center;
+    }
+    .timer-label { font-size: .85rem; color: var(--danger); font-weight: 700; margin-bottom: 8px; letter-spacing: .08em; text-transform: uppercase; }
+    .timer-display { font-size: clamp(2.4rem, 8vw, 4.5rem); font-weight: 900; color: var(--danger); font-variant-numeric: tabular-nums; }
+    .timer-sub { color: var(--muted); font-size: .9rem; margin-top: 8px; }
+
+    /* ===== الأقسام ===== */
+    .section {
+      padding: 80px 20px;
+      max-width: 980px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .section.full-w { max-width: none; }
+    .section.alt-bg { background: var(--bg-alt); max-width: none; }
+    .section.alt-bg .section-inner { max-width: 980px; margin: 0 auto; }
+    .section h2 {
+      font-size: clamp(1.5rem, 5vw, 2.4rem);
+      font-weight: 900;
+      margin-bottom: 14px;
+    }
+    .section-sub { color: var(--muted); font-size: 1rem; margin-bottom: 40px; }
+
+    /* ===== كروت الأرقام ===== */
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 22px;
+      text-align: center;
+      transition: border-color .2s, transform .2s;
+    }
+    .card:hover { border-color: var(--border-neon); transform: translateY(-3px); }
+    .card .num { font-size: 1.9rem; font-weight: 900; margin-bottom: 10px; }
+    .card p { color: var(--muted); font-size: .92rem; line-height: 1.7; }
+    .card.quote { border-color: var(--border-neon); }
+    .card.quote p { color: var(--text); font-size: 1rem; line-height: 1.8; }
+    .card .who { display: block; margin-top: 14px; color: var(--neon); font-size: .82rem; font-weight: 700; }
+    .card .stars { color: var(--neon); font-size: .85rem; margin-bottom: 8px; }
+
+    /* ===== معاينة الكتاب ===== */
+    .book-preview {
+      background: linear-gradient(135deg, #111 0%, #0a0a0a 100%);
+      border: 1px solid var(--border-neon);
+      border-radius: 20px;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      margin: 0 auto;
+      max-width: 680px;
+    }
+    .book-cover {
+      width: 160px; height: 220px;
+      background: linear-gradient(145deg, #0f1f0a, #1a3a0f);
+      border: 2px solid var(--neon);
+      border-radius: 10px;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 10px;
+      box-shadow: 0 0 40px rgba(57,255,20,0.2), 8px 8px 0 rgba(0,0,0,0.5);
+      padding: 20px;
+      flex-shrink: 0;
+    }
+    .book-cover .book-logo { font-size: 2.5rem; color: var(--neon); font-weight: 900; text-shadow: 0 0 20px var(--neon); }
+    .book-cover .book-title { font-size: .75rem; color: var(--neon); font-weight: 700; text-align: center; line-height: 1.5; }
+    .book-cover .book-sub { font-size: .62rem; color: rgba(57,255,20,0.6); text-align: center; }
+    .book-info { text-align: right; }
+    .book-info h3 { font-size: 1.3rem; font-weight: 900; margin-bottom: 8px; }
+    .book-info p { color: var(--muted); font-size: .9rem; margin-bottom: 16px; }
+    .book-specs { display: flex; gap: 16px; flex-wrap: wrap; }
+    .spec { background: var(--neon-dim); border: 1px solid var(--border-neon); border-radius: 8px; padding: 5px 12px; font-size: .8rem; color: var(--neon); font-weight: 700; }
+
+    /* ===== المزايا ===== */
+    .benefits { list-style: none; max-width: 640px; margin: 0 auto; text-align: right; }
+    .benefits li {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 1rem;
+      display: flex; align-items: flex-start; gap: 12px;
+    }
+    .benefits li:last-child { border-bottom: none; }
+    .check { color: var(--neon); font-weight: 900; font-size: 1.1rem; flex-shrink: 0; margin-top: 2px; }
+
+    /* ===== فصول الكتاب ===== */
+    .chapters { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; text-align: right; }
+    .chapter {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      display: flex; gap: 12px; align-items: flex-start;
+    }
+    .chapter-num { color: var(--neon); font-weight: 900; font-size: .8rem; flex-shrink: 0; margin-top: 2px; }
+    .chapter-text { font-size: .88rem; color: var(--muted); line-height: 1.6; }
+    .chapter-text strong { color: var(--text); display: block; margin-bottom: 2px; }
+
+    /* ===== الضمان ===== */
+    .guarantee {
+      background: var(--neon-dim);
+      border: 1px solid var(--border-neon);
+      border-radius: 20px;
+      padding: 36px;
+      max-width: 620px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .guarantee-icon { font-size: 3rem; margin-bottom: 12px; }
+    .guarantee h3 { font-size: 1.4rem; font-weight: 900; color: var(--neon); margin-bottom: 10px; }
+    .guarantee p { color: var(--muted); font-size: .95rem; line-height: 1.8; }
+
+    /* ===== السعر ===== */
+    .pricing-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-neon);
+      border-radius: 24px;
+      padding: 50px 40px;
+      max-width: 520px;
+      margin: 0 auto;
+      text-align: center;
+      box-shadow: 0 0 60px rgba(57,255,20,0.08);
+    }
+    .price-old { font-size: 1rem; color: var(--muted); text-decoration: line-through; margin-bottom: 4px; }
+    .price { font-size: clamp(3rem, 10vw, 4.5rem); font-weight: 900; color: var(--neon); line-height: 1; margin-bottom: 6px; text-shadow: 0 0 30px var(--neon-glow); }
+    .price-note { color: var(--muted); font-size: .9rem; margin-bottom: 28px; }
+    .pricing-features { list-style: none; margin-bottom: 30px; text-align: right; }
+    .pricing-features li { padding: 8px 0; border-bottom: 1px solid var(--border); font-size: .92rem; display: flex; align-items: center; gap: 10px; }
+    .pricing-features li:last-child { border-bottom: none; }
+
+    /* ===== الـ FAQ ===== */
+    .faq { max-width: 680px; margin: 0 auto; text-align: right; }
+    .faq-item { border-bottom: 1px solid var(--border); padding: 20px 0; }
+    .faq-q { font-weight: 700; font-size: 1rem; margin-bottom: 8px; color: var(--text); }
+    .faq-a { color: var(--muted); font-size: .92rem; line-height: 1.8; }
+
+    /* ===== الفوتر ===== */
+    .footer {
+      text-align: center;
+      padding: 48px 20px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .footer .logo { justify-content: center; margin-bottom: 14px; }
+    .footer a { text-decoration: none; font-weight: 700; }
+    .footer-links { display: flex; gap: 20px; justify-content: center; margin-top: 16px; }
+    .footer-links a { font-size: .85rem; color: var(--muted); }
+
+    /* ===== أنيميشن الظهور ===== */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ===== موبايل ===== */
+    @media (max-width: 600px) {
+      .header-cta { display: none; }
+      .book-preview { padding: 24px 18px; }
+      .pricing-box { padding: 36px 24px; }
+      .guarantee { padding: 28px 20px; }
+      .hero { padding: 60px 16px 50px; }
+      .book-specs { gap: 8px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- شريط الإعلان -->
+  <div class="top-bar">
+    ⚡ عرض محدود — احصل على الكتاب بـ 6.99$ فقط
+  </div>
+
+  <!-- الهيدر -->
+  <header class="header">
+    <div class="logo">
+      <span class="logo-mark">8</span>
+      stopthescroll.ar
+    </div>
+    <a href="https://farghal1.gumroad.com/l/qiyzrt?wanted=true" class="header-cta">حمّل الكتاب ←</a>
+  </header>
+
+  <!-- الهيرو -->
+  <section class="hero reveal">
+    <div class="hero-eyebrow">📱 دليل السيطرة على الجوال</div>
+    <h1>كم ساعة من عمرك<br><span class="neon">راحت وأنت تسكرول؟</span></h1>
+    <p class="hero-sub-shock">4 ساعات يومياً = 60 يوم كامل كل سنة تختفي بدون ما تحس</p>
+    <p class="sub">هذا الكتاب يعلّمك كيف تسترجعها — بدون ما تحذف تطبيقاتك، وبدون إرادة خارقة.</p>
+    <div class="cta-wrap">
+      <a href="https://farghal1.gumroad.com/l/qiyzrt?wanted=true" class="cta">أبي نسختي الآن ←</a>
+      <p class="trust">تحميل فوري <span>·</span> PDF عربي <span>·</span> يفتح على أي جهاز</p>
+    </div>
+  </section>
+
+  <!-- عداد الوقت الضائع -->
+  <div class="timer-section reveal">
+    <div class="timer-label">⏱ الوقت اللي ضيّعته على الجوال اليوم</div>
+    <div class="timer-display" id="timer">٠٠:٠٠:٠٠</div>
+    <div class="timer-sub">يبدأ العداد من متوسط أول استخدام يومي — 7 صباحاً</div>
+  </div>
+
+  <!-- قسم الأرقام الصادمة -->
+  <section class="section reveal">
+    <h2>الأرقام اللي ما يبونك تشوفها</h2>
+    <p class="section-sub">مش رأيي — هذي إحصائيات موثّقة عن متوسط استخدام الجوال</p>
+    <div class="cards">
+      <div class="card">
+        <div class="num danger">146 ساعة</div>
+        <p>تخسرها سنوياً من فتح الجوال أول ما تصحى — قبل حتى ما تقوم من الفراش</p>
+      </div>
+      <div class="card">
+        <div class="num danger">60 يوم</div>
+        <p>شهرين كاملين من عمرك كل سنة تروح على السكرول — بدون ما تختار</p>
+      </div>
+      <div class="card">
+        <div class="num danger">آلاف المهندسين</div>
+        <p>وظيفتهم الوحيدة: تصميم تطبيقات ما تقدر تسكّرها. إرادتك وحدها ما تكفي</p>
+      </div>
+      <div class="card">
+        <div class="num danger">15 دقيقة</div>
+        <p>يحتاجها دماغك يومياً من "الملل" عشان يرتّب أفكارك — ومتى آخر مرة سمحت لنفسك؟</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- معاينة الكتاب -->
+  <section class="section alt-bg full-w reveal">
+    <div class="section-inner">
+      <h2>الكتاب اللي بين يديك</h2>
+      <p class="section-sub">7 أيام — 7 فصول — نظام عملي كامل</p>
+      <div class="book-preview">
+        <div class="book-cover">
+          <div class="book-logo">8</div>
+          <div class="book-title">وقّف السكرول<br>استرجع وقتك</div>
+          <div class="book-sub">stopthescroll.ar</div>
+        </div>
+        <div class="book-info">
+          <h3>7 أيام لاستعادة وقتك المسروق</h3>
+          <p>طريقة عملية تسترجع بها 3–5 ساعات يومياً — بدون حذف التطبيقات، وبدون إرادة خارقة.</p>
+          <div class="book-specs">
+            <span class="spec">📄 PDF عربي</span>
+            <span class="spec">7 فصول</span>
+            <span class="spec">تحميل فوري</span>
+            <span class="spec">جدول 30 يوم</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- فصول الكتاب -->
+  <section class="section reveal">
+    <h2>وش بتتعلم في كل يوم؟</h2>
+    <p class="section-sub">كل فصل = يوم واحد = تغيير واحد حقيقي</p>
+    <div class="chapters">
+      <div class="chapter">
+        <span class="chapter-num">اليوم ١</span>
+        <div class="chapter-text"><strong>لماذا لا تستطيع التوقف؟</strong>الدوبامين والـ Loop اللي حبسك</div>
+      </div>
+      <div class="chapter">
+        <span class="chapter-num">اليوم ٢</span>
+        <div class="chapter-text"><strong>اكتشف إدمانك الحقيقي</strong>أرقامك الفعلية وكيف تقرأها</div>
+      </div>
+      <div class="chapter">
+        <span class="chapter-num">اليوم ٣</span>
+        <div class="chapter-text"><strong>فك الارتباط بدون حذف</strong>إعادة تصميم البيئة الرقمية</div>
+      </div>
+      <div class="chapter">
+        <span class="chapter-num">اليوم ٤</span>
+        <div class="chapter-text"><strong>إعادة برمجة سلوكك</strong>استبدال العادة بذكاء</div>
+      </div>
+      <div class="chapter">
+        <span class="chapter-num">اليوم ٥</span>
+        <div class="chapter-text"><strong>نظام السيطرة اليومية</strong>قواعد تقرر عنك مسبقاً</div>
+      </div>
+      <div class="chapter">
+        <span class="chapter-num">اليوم ٦</span>
+        <div class="chapter-text"><strong>تثبيت النظام ومنع الانتكاس</strong>كيف تعود بسرعة لو سقطت</div>
+      </div>
+      <div class="chapter">
+        <span class="chapter-num">اليوم ٧</span>
+        <div class="chapter-text"><strong>حياتك بعد 7 أيام</strong>الخطوة التالية والهوية الجديدة</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- المزايا -->
+  <section class="section alt-bg full-w reveal">
+    <div class="section-inner">
+      <h2>وش بتلقى داخل الكتاب؟</h2>
+      <p class="section-sub">كل شيء اخترناه لأنه يشتغل — لا نظريات، لا تعقيد</p>
+      <ul class="benefits">
+        <li><span class="check">✓</span> خطة صباحية تسترجع فيها أقوى ساعتين تركيز في يومك</li>
+        <li><span class="check">✓</span> كشف الـ Dark Patterns — الحيل اللي تستخدمها التطبيقات ضدك</li>
+        <li><span class="check">✓</span> نظام عملي تقلل فيه وقت الشاشة 50% بدون حذف أي تطبيق</li>
+        <li><span class="check">✓</span> تمارين استرجاع التركيز العميق خطوة بخطوة</li>
+        <li><span class="check">✓</span> قاعدة الدقيقتين — أسهل طريقة تكسر فيها أي عادة</li>
+        <li><span class="check">✓</span> جدول 30 يوم جاهز للتطبيق من أول يوم</li>
+        <li><span class="check">✓</span> نظام "العودة السريعة" لو انتكست — بدون إحساس بالفشل</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- الشهادات -->
+  <section class="section reveal">
+    <h2>وش قالوا اللي جرّبوه؟</h2>
+    <p class="section-sub">نتائج حقيقية من أشخاص طبّقوا النظام</p>
+    <div class="cards">
+      <div class="card quote">
+        <div class="stars">★★★★★</div>
+        <p>"أول أسبوع نزّلت وقت الشاشة من 6 ساعات لـ 3. الفرق بالتركيز والنوم شيء ثاني خالص."</p>
+        <span class="who">— عبدالله، الرياض</span>
+      </div>
+      <div class="card quote">
+        <div class="stars">★★★★★</div>
+        <p>"أحلى شيء إنه ما قالي احذف التطبيقات. خطة واقعية تنفع لحياتنا — جربتها وشتغلت."</p>
+        <span class="who">— نورة، دبي</span>
+      </div>
+      <div class="card quote">
+        <div class="stars">★★★★★</div>
+        <p>"جدول الـ 30 يوم غيّر روتيني الصباحي بالكامل. الآن ما أفتح الجوال إلا بعد ساعة من الصحيان."</p>
+        <span class="who">— فهد، الكويت</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- الضمان -->
+  <section class="section reveal">
+    <div class="guarantee">
+      <div class="guarantee-icon">🛡️</div>
+      <h3>ضمان استرجاع المبلغ — 7 أيام</h3>
+      <p>طبّق الكتاب 7 أيام كاملة. لو ما حسّيت بأي فرق في وقتك أو تركيزك — راسلنا وبنرجع لك المبلغ بالكامل. بدون أسئلة.</p>
+    </div>
+  </section>
+
+  <!-- السعر + CTA -->
+  <section class="section reveal">
+    <h2>استرجع وقتك اليوم</h2>
+    <p class="section-sub">استثمار أصغر من قيمة وجبة — عائده 60 يوم من عمرك كل سنة</p>
+    <div class="pricing-box">
+      <div class="price-old">السعر الأصلي: 14.99$</div>
+      <div class="price neon">6.99$</div>
+      <div class="price-note">دفعة واحدة — ملكك للأبد</div>
+      <ul class="pricing-features">
+        <li><span class="check">✓</span> الكتاب كاملاً (7 فصول)</li>
+        <li><span class="check">✓</span> جدول الـ 30 يوم</li>
+        <li><span class="check">✓</span> تحميل فوري — PDF</li>
+        <li><span class="check">✓</span> يفتح على الجوال والكمبيوتر</li>
+        <li><span class="check">✓</span> ضمان استرجاع 7 أيام</li>
+      </ul>
+      <a href="https://farghal1.gumroad.com/l/qiyzrt?wanted=true" class="cta big">حمّل الكتاب الآن ←</a>
+      <p class="trust" style="margin-top:16px;">تحميل فوري <span>·</span> دفع آمن عبر Gumroad</p>
+    </div>
+  </section>
+
+  <!-- الـ FAQ -->
+  <section class="section reveal">
+    <h2>أسئلة شائعة</h2>
+    <div class="faq">
+      <div class="faq-item">
+        <div class="faq-q">هل الكتاب عربي بالكامل؟</div>
+        <div class="faq-a">نعم — الكتاب مكتوب بالعربية الفصحى المبسطة، سهل القراءة على أي مستوى.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">يفتح على الآيفون والأندرويد؟</div>
+        <div class="faq-a">بالتأكيد — الكتاب بصيغة PDF يفتح على أي جهاز: جوال، تاب، أو كمبيوتر.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">لازم أحذف التطبيقات؟</div>
+        <div class="faq-a">لا، وهذا بالضبط ما يميّز هذا الكتاب. النظام يشتغل مع وجود التطبيقات — بس بطريقة مختلفة.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">كم وقت يأخذ التطبيق؟</div>
+        <div class="faq-a">كل فصل يأخذ 10–15 دقيقة قراءة، والتطبيق يبدأ من نفس اليوم. 7 أيام والنتيجة واضحة.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">وش لو ما استفدت؟</div>
+        <div class="faq-a">ضماننا واضح — 7 أيام تجربة كاملة. لو ما حسّيت بفرق، نرجع لك المبلغ بالكامل بدون أي شروط.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA النهائي -->
+  <section class="section alt-bg full-w reveal">
+    <div class="section-inner" style="text-align:center; padding: 20px 0;">
+      <h2>وش تنتظر؟</h2>
+      <p class="section-sub">كل يوم تأخير = ساعات تضيع ما ترجع</p>
+      <a href="https://farghal1.gumroad.com/l/qiyzrt?wanted=true" class="cta big">ابدأ الآن — 6.99$ فقط ←</a>
+      <p class="trust" style="margin-top:14px;">تحميل فوري <span>·</span> ضمان 7 أيام <span>·</span> دفع آمن</p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="logo" style="justify-content:center; margin-bottom:14px;">
+      <span class="logo-mark">8</span> stopthescroll.ar
+    </div>
+    <p>تابعنا على انستقرام <a href="https://instagram.com/stopthescroll.ar" class="neon">@stopthescroll.ar</a></p>
+    <div class="footer-links">
+      <a href="#">سياسة الخصوصية</a>
+      <a href="#">تواصل معنا</a>
+    </div>
+  </footer>
+
+  <script>
+    // ===== Reveal on scroll =====
+    const obs = new IntersectionObserver(
+      es => es.forEach(e => e.isIntersecting && e.target.classList.add('visible')),
+      { threshold: 0.08 }
+    );
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+    // ===== عداد الوقت الضائع =====
+    function updateTimer() {
+      const now = new Date();
+      const start = new Date();
+      start.setHours(7, 0, 0, 0); // متوسط أول استخدام 7 صباحاً
+      if (now < start) start.setDate(start.getDate() - 1);
+
+      // متوسط الاستخدام = 4 ساعات يومياً = 14400 ثانية
+      // نحسب الوقت الضائع منذ 7 الصبح بنسبة الاستخدام
+      const elapsed = (now - start) / 1000; // ثواني منذ 7 الصبح
+      const daySeconds = 17 * 3600; // 17 ساعة يوم نشط
+      const ratio = Math.min(elapsed / daySeconds, 1);
+      const wasted = Math.floor(ratio * 14400); // 4 ساعات = 14400 ثانية
+
+      const h = Math.floor(wasted / 3600);
+      const m = Math.floor((wasted % 3600) / 60);
+      const s = wasted % 60;
+
+      const toArabic = n => n.toString().replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]).padStart(2, '٠');
+      document.getElementById('timer').textContent = `${toArabic(h)}:${toArabic(m)}:${toArabic(s)}`;
+    }
+    updateTimer();
+    setInterval(updateTimer, 1000);
+  </script>
+
+</body>
+</html>
